@@ -10,7 +10,7 @@
             --primary: #ff5722;
             --primary-dark: #e64a19;
             --secondary: #ffb300;
-            --dark-bg: rgba(15, 20, 30, 0.94);
+            --dark-bg: rgba(15, 20, 30, 0.96);
             --card-bg: #1e2638;
             --border-color: #2f3b54;
             --text-main: #ffffff;
@@ -18,746 +18,106 @@
             --success: #00e676;
             --danger: #ff1744;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-image: url('https://alphacoders.com');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-        }
-
-        /* Khung chính thu gọn ở giữa giống các shop game */
-        .main-wrapper {
-            width: 100%;
-            max-width: 680px;
-            background: var(--dark-bg);
-            min-height: 100vh;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
-            border-left: 1px solid var(--border-color);
-            border-right: 1px solid var(--border-color);
-            padding-bottom: 60px;
-            position: relative;
-        }
-
-        /* Header */
-        header {
-            background: linear-gradient(90deg, #161c28, #232d42);
-            padding: 12px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--primary);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            font-size: 18px;
-            color: var(--secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .logo i {
-            color: var(--primary);
-            font-size: 24px;
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .btn {
-            padding: 7px 12px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 13px;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            text-decoration: none;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-dark);
-        }
-
-        .btn-admin {
-            background: #2b354b;
-            color: var(--secondary);
-            border: 1px solid var(--secondary);
-        }
-
-        .btn-admin:hover {
-            background: var(--secondary);
-            color: #000;
-        }
-
-        .btn-success {
-            background: var(--success);
-            color: #000;
-        }
-
-        .btn-danger {
-            background: var(--danger);
-            color: white;
-        }
-
-        /* Chữ chạy thông báo */
-        .marquee-box {
-            background: #131822;
-            padding: 8px 12px;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13px;
-            color: var(--secondary);
-        }
-
-        /* Banner chính */
-        .hero-banner {
-            margin: 15px;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 2px solid var(--primary);
-            position: relative;
-        }
-
-        .hero-banner img {
-            width: 100%;
-            height: 190px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .hero-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0,0,0,0.9));
-            padding: 15px;
-        }
-
-        .hero-overlay h2 {
-            font-size: 18px;
-            color: var(--secondary);
-            margin-bottom: 4px;
-        }
-
-        .hero-overlay p {
-            font-size: 12px;
-            color: #ddd;
-        }
-
-        /* Khu vực Nạp Thẻ Nhanh */
-        .topup-section {
-            background: var(--card-bg);
-            margin: 15px;
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-        }
-
-        .section-title {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--secondary);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-transform: uppercase;
-            border-left: 4px solid var(--primary);
-            padding-left: 10px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .form-group {
-            margin-bottom: 10px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 9px 10px;
-            background: #141924;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            color: white;
-            font-size: 13px;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        /* Danh mục sản phẩm */
-        .category-block {
-            margin: 20px 15px;
-        }
-
-        .product-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .product-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: transform 0.2s, border-color 0.2s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--primary);
-        }
-
-        .product-img-wrap {
-            position: relative;
-            width: 100%;
-            height: 120px;
-            background: #111;
-        }
-
-        .product-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .badge-tag {
-            position: absolute;
-            top: 6px;
-            left: 6px;
-            background: var(--primary);
-            color: white;
-            font-size: 10px;
-            font-weight: bold;
-            padding: 3px 6px;
-            border-radius: 4px;
-        }
-
-        .badge-stock {
-            position: absolute;
-            bottom: 6px;
-            right: 6px;
-            background: rgba(0, 0, 0, 0.8);
-            color: var(--success);
-            font-size: 11px;
-            padding: 2px 6px;
-            border-radius: 4px;
-            border: 1px solid var(--success);
-        }
-
-        .product-info {
-            padding: 10px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .product-title {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 5px;
-            color: #fff;
-            line-height: 1.3;
-        }
-
-        .product-desc {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-        }
-
-        .product-price-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: auto;
-            padding-top: 8px;
-            border-top: 1px dashed var(--border-color);
-        }
-
-        .price-text {
-            color: var(--secondary);
-            font-weight: 800;
-            font-size: 14px;
-        }
-
-        /* Nút liên hệ nổi góc dưới */
-        .floating-contact {
-            position: fixed;
-            bottom: 15px;
-            right: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            z-index: 99;
-        }
-
-        .contact-btn {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-            text-decoration: none;
-            transition: 0.2s;
-        }
-
-        .contact-btn:hover {
-            transform: scale(1.1);
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: radial-gradient(circle at top, #281414 0%, #0d111a 65%, #07090f 100%); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; }
+        .main-wrapper { width: 100%; max-width: 680px; background: var(--dark-bg); min-height: 100vh; box-shadow: 0 0 30px rgba(0, 0, 0, 0.9); border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); padding-bottom: 60px; position: relative; }
+        header { background: linear-gradient(90deg, #161c28, #232d42); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary); position: sticky; top: 0; z-index: 100; }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; color: var(--secondary); text-transform: uppercase; }
+        .logo i { color: var(--primary); font-size: 22px; }
+        .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .balance-pill { background: #121722; border: 1px solid var(--border-color); padding: 6px 10px; border-radius: 6px; font-size: 12px; color: var(--text-muted); }
+        .balance-pill b { color: var(--success); }
+        .btn { padding: 7px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-admin { background: #2b354b; color: var(--secondary); border: 1px solid var(--secondary); }
+        .btn-admin:hover { background: var(--secondary); color: #000; }
+        .btn-success { background: var(--success); color: #000; }
+        .btn-danger { background: var(--danger); color: white; }
+        .marquee-box { background: #131822; padding: 8px 12px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--secondary); }
+        .hero-banner { margin: 15px; border-radius: 10px; overflow: hidden; border: 2px solid var(--primary); position: relative; }
+        .hero-banner img { width: 100%; height: 200px; object-fit: cover; display: block; }
+        .hero-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.92)); padding: 15px; }
+        .hero-overlay h2 { font-size: 18px; color: var(--secondary); margin-bottom: 4px; }
+        .hero-overlay p { font-size: 12px; color: #ddd; }
+        .topup-section { background: var(--card-bg); margin: 15px; padding: 15px; border-radius: 10px; border: 1px solid var(--border-color); }
+        .section-title { font-size: 15px; font-weight: 700; color: var(--secondary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; text-transform: uppercase; border-left: 4px solid var(--primary); padding-left: 10px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .form-group { margin-bottom: 10px; }
+        .form-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+        .form-control { width: 100%; padding: 9px 10px; background: #141924; border: 1px solid var(--border-color); border-radius: 6px; color: white; font-size: 13px; }
+        .form-control:focus { outline: none; border-color: var(--primary); }
+        .category-block { margin: 20px 15px; }
+        .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .product-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; transition: transform 0.2s, border-color 0.2s; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+        .product-img-wrap { position: relative; width: 100%; height: 130px; background: #111; }
+        .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .badge-tag { position: absolute; top: 6px; left: 6px; background: var(--primary); color: white; font-size: 10px; font-weight: bold; padding: 3px 6px; border-radius: 4px; }
+        .badge-stock { position: absolute; bottom: 6px; right: 6px; background: rgba(0, 0, 0, 0.82); color: var(--success); font-size: 11px; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--success); }
+        .product-info { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-title { font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #fff; line-height: 1.3; }
+        .product-desc { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+        .product-price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border-color); }
+        .price-text { color: var(--secondary); font-weight: 800; font-size: 14px; }
+        .floating-contact { position: fixed; bottom: 15px; right: 15px; display: flex; flex-direction: column; gap: 10px; z-index: 99; }
+        .contact-btn { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; font-weight: 800; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); text-decoration: none; }
         .bg-zalo { background: #0068ff; }
         .bg-fb { background: #1877f2; }
+        footer { background: #121722; padding: 20px 15px; text-align: center; border-top: 1px solid var(--border-color); margin-top: 30px; font-size: 12px; color: var(--text-muted); }
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); z-index: 1000; align-items: center; justify-content: center; padding: 15px; }
+        .modal.active { display: flex; }
+        .modal-content { background: #1b2232; width: 100%; max-width: 560px; border-radius: 10px; border: 1px solid var(--primary); max-height: 90vh; overflow-y: auto; padding: 20px; position: relative; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); }
+        .close-modal { background: none; border: none; color: #aaa; font-size: 24px; cursor: pointer; }
+        .admin-tabs { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
+        .tab-btn { padding: 6px 12px; background: #131824; border: 1px solid var(--border-color); color: white; border-radius: 5px; cursor: pointer; font-size: 12px; }
+        .tab-btn.active { background: var(--primary); border-color: var(--primary); }
+        .admin-panel-view { display: none; }
+        .admin-panel-view.active { display: block; }
+        .admin-list-item { background: #141924; padding: 10px; border-radius: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border-color); font-size: 12px; gap: 10px; }
+        @media (max-width: 480px) { .product-grid, .form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="main-wrapper">
+    <header>
+        <div class="logo">
+            <i class="fas fa-dragon"></i>
+            <span id="display-shop-name">SHOP DRAGON ROBLOX</span>
+        </div>
+        <div class="header-actions">
+            <div class="balance-pill">Số dư: <b id="user-money">0đ</b></div>
+            <button class="btn btn-admin" onclick="openAdminModal()"><i class="fas fa-user-shield"></i> Admin</button>
+        </div>
+    </header>
 
-        /* Footer */
-        footer {
-            background: #121722;
-            padding: 20px 15px;
-            text-align: center;
-            border-top: 1px solid var(--border-color);
-            margin-top: 30px;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
+    <div class="marquee-box">
+        <i class="fas fa-bullhorn"></i>
+        <marquee id="display-marquee">Chào mừng bạn đến với SHOP DRAGON ROBLOX! Hệ thống bán Acc Blox Fruit, Robux 120H &amp; Cày thuê uy tín số 1.</marquee>
+    </div>
 
-        /* Modal chung */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHOP DRAGON ROBLOX - Hệ Thống Bán Acc & Cày Thuê Uy Tín</title>
-    <link rel="stylesheet" href="https://cloudflare.com">
-    <style>
-        :root {
-            --primary: #ff5722;
-            --primary-dark: #e64a19;
-            --secondary: #ffb300;
-            --dark-bg: rgba(15, 20, 30, 0.94);
-            --card-bg: #1e2638;
-            --border-color: #2f3b54;
-            --text-main: #ffffff;
-            --text-muted: #a0aec0;
-            --success: #00e676;
-            --danger: #ff1744;
-        }
+    <div class="hero-banner">
+        <img id="display-banner-img" src="" alt="Banner Shop Dragon Roblox">
+        <div class="hero-overlay">
+            <h2>SIÊU SALE BLOX FRUIT &amp; ROBUX 120H</h2>
+            <p>Giao dịch tự động, bảo hành 100%, hỗ trợ nhiệt tình mọi lúc mọi nơi!</p>
+        </div>
+    </div>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background: radial-gradient(circle at top, #281414 0%, #0d111a 65%, #07090f 100%);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-        }
-
-        .main-wrapper {
-            width: 100%;
-            max-width: 680px;
-            background: var(--dark-bg);
-            min-height: 100vh;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
-            border-left: 1px solid var(--border-color);
-            border-right: 1px solid var(--border-color);
-            padding-bottom: 60px;
-            position: relative;
-        }
-
-        header {
-            background: linear-gradient(90deg, #161c28, #232d42);
-            padding: 12px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--primary);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            font-size: 18px;
-            color: var(--secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .logo i {
-            color: var(--primary);
-            font-size: 24px;
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .balance-pill {
-            background: #121722;
-            border: 1px solid var(--border-color);
-            padding: 6px 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .balance-pill b {
-            color: var(--success);
-        }
-
-        .btn {
-            padding: 7px 12px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 13px;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            text-decoration: none;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-dark);
-        }
-
-        .btn-admin {
-            background: #2b354b;
-            color: var(--secondary);
-            border: 1px solid var(--secondary);
-        }
-
-        .btn-admin:hover {
-            background: var(--secondary);
-            color: #000;
-        }
-
-        .btn-success {
-            background: var(--success);
-            color: #000;
-        }
-
-        .btn-danger {
-            background: var(--danger);
-            color: white;
-        }
-
-        .marquee-box {
-            background: #131822;
-            padding: 8px 12px;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13px;
-            color: var(--secondary);
-        }
-
-        .hero-banner {
-            margin: 15px;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 2px solid var(--primary);
-            position: relative;
-        }
-
-        .hero-banner img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .hero-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.92));
-            padding: 15px;
-        }
-
-        .hero-overlay h2 {
-            font-size: 18px;
-            color: var(--secondary);
-            margin-bottom: 4px;
-        }
-
-        .hero-overlay p {
-            font-size: 12px;
-            color: #ddd;
-        }
-
-        .topup-section {
-            background: var(--card-bg);
-            margin: 15px;
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-        }
-
-        .section-title {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--secondary);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-transform: uppercase;
-            border-left: 4px solid var(--primary);
-            padding-left: 10px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .form-group {
-            margin-bottom: 10px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 9px 10px;
-            background: #141924;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            color: white;
-            font-size: 13px;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        .category-block {
-            margin: 20px 15px;
-        }
-
-        .product-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .product-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: transform 0.2s, border-color 0.2s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--primary);
-        }
-
-        .product-img-wrap {
-            position: relative;
-            width: 100%;
-            height: 128px;
-            background: #111;
-        }
-
-        .product-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .badge-tag {
-            position: absolute;
-            top: 6px;
-            left: 6px;
-            background: var(--primary);
-            color: white;
-            font-size: 10px;
-            font-weight: bold;
-            padding: 3px 6px;
-            border-radius: 4px;
-        }
-
-        .badge-stock {
-            position: absolute;
-            bottom: 6px;
-            right: 6px;
-            background: rgba(0, 0, 0, 0.82);
-            color: var(--success);
-            font-size: 11px;
-            padding: 2px 6px;
-            border-radius: 4px;
-            border: 1px solid var(--success);
-        }
-
-        .product-info {
-            padding: 10px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .product-title {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 5px;
-            color: #fff;
-            line-height: 1.3;
-        }
-
-        .product-desc {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-        }
-
-        .product-price-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: auto;
-            padding-top: 8px;
-            border-top: 1px dashed var(--border-color);
-        }
-
-        .price-text {
-            color: var(--secondary);
-            font-weight: 800;
-            font-size: 14px;
-        }
-
-        .floating-contact {
-            position: fixed;
-            bottom: 15px;
-            right: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            z-index: 99;
-        }
-
-        .contact-btn {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 18px;
-            font-weight: 800;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-            text-decoration: none;
-            transition: 0.2s;
-        }
-
-        .contact-btn:hover {
-            transform: scale(1.1);
-        }
-
-        .bg-zalo { background: #0068ff; }
-        .bg-fb { background: #1877f2; }
-
-        footer {
-            background: #121722;
-            padding: 20px 15px;
-            text-align: center;
-            border-top: 1px solid var(--border-color);
-            margin-top: 30px;
-            font-size: 12px;
+    <section class="topup-section">
+        <div class="section-title"><i class="fas fa-credit-card"></i> Nạp Thẻ Cào Tự Động (100% Giá Trị)</div>
+        <form id="topup-form" onsubmit="handleTopup(event)">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Loại thẻ</label>
+                    <select class="form-control" id="card-type" required>
+                        <option value="Viettel">Viettel</option>
+                        <option value="Mobifone">Mobifone</option>
+                        <option value="Vinaphone">Vinaphone</option>
+                        <option value="Zing">Thẻ Zing</option>
+                        <option value="Garena">Thẻ Garena</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mệnh giá</label>
